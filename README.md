@@ -13,6 +13,24 @@
 
 An embedded systems project that automates streetlight operation using scheduled time control and ambient light detection.
 
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Hardware Components](#hardware-components)
+- [Software and Tools](#software-and-tools)
+- [Working Principle](#working-principle)
+- [RTC Menu](#rtc-menu)
+- [System Architecture](#system-architecture)
+- [System Flowchart](#system-flowchart)
+- [Proteus Simulation](#proteus-simulation)
+- [Actual Hardware Implementation](#actual-hardware-implementation)
+- [RTC Battery Backup Consideration](#rtc-battery-backup-consideration)
+- [Hardware and Simulation Notes](#hardware-and-simulation-notes)
+- [Repository Structure](#repository-structure)
+- [Future Enhancements](#future-enhancements)
+- [Conclusion](#conclusion)
+
 ## Project Overview
 
 The Adaptive Streetlight Automation System is developed using the LPC2148 ARM7 microcontroller. It combines Real-Time Clock (RTC) scheduling with an LDR-based ambient light detection mechanism to control streetlight operation.
@@ -90,13 +108,13 @@ The Proteus ISIS simulation uses LPC2138 as a substitute because LPC2148 is unav
 
 The embedded firmware is developed for LPC2148.
 
-Simulation files and screenshots are available in the `Simulation` directory.
+Simulation project files are available in the `Simulation` directory, and simulation screenshots are available in `Images/Simulation`.
 
 ## Actual Hardware Implementation
 
 The project has also been implemented and tested successfully on the actual LPC2148 development board.
 
-Hardware photographs and LCD output photographs will be added to the `Images` directory.
+Hardware photographs are available in `Images/Hardware`, and LCD output photographs are available in `Images/LCD_Outputs`.
 
 ## RTC Battery Backup Consideration
 
