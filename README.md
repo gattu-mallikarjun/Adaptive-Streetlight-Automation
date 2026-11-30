@@ -11,7 +11,7 @@
 
 # Adaptive Streetlight Automation System
 
-An embedded systems project that automates streetlight operation using scheduled time control and ambient light detection.
+An embedded systems project developed at **Vector India** using RTC-based scheduling and LDR-based ambient light detection to automate streetlight operation.
 
 ## Table of Contents
 
@@ -21,30 +21,32 @@ An embedded systems project that automates streetlight operation using scheduled
 - [Software and Tools](#software-and-tools)
 - [Working Principle](#working-principle)
 - [RTC Menu](#rtc-menu)
+- [Firmware Source Code](#firmware-source-code)
 - [System Architecture](#system-architecture)
 - [System Flowchart](#system-flowchart)
 - [Proteus Simulation](#proteus-simulation)
 - [Actual Hardware Implementation](#actual-hardware-implementation)
-- [RTC Battery Backup Consideration](#rtc-battery-backup-consideration)
-- [Hardware and Simulation Notes](#hardware-and-simulation-notes)
+- [RTC Battery Backup](#rtc-battery-backup)
+- [Testing and Verification](#testing-and-verification)
 - [Repository Structure](#repository-structure)
 - [Future Enhancements](#future-enhancements)
-- [Conclusion](#conclusion)
 
 ## Project Overview
 
-The Adaptive Streetlight Automation System is developed using the LPC2148 ARM7 microcontroller. It combines Real-Time Clock (RTC) scheduling with an LDR-based ambient light detection mechanism to control streetlight operation.
+The Adaptive Streetlight Automation System is developed using the **LPC2148 ARM7 microcontroller**. It combines Real-Time Clock (RTC) scheduling with an LDR-based ambient light detection mechanism to control streetlight operation.
 
 The system operates within a configured time window. During this period, the LDR sensor monitors ambient light intensity and the controller switches the streetlight ON or OFF according to the configured threshold.
 
 An external interrupt provides access to the RTC menu, allowing the user to set or view date and time information through a 4×4 matrix keypad.
+
+The project was developed at **Vector India** and successfully implemented and tested on an actual LPC2148 development board.
 
 ## Features
 
 - RTC-based time scheduling.
 - Automatic streetlight control using ambient light detection.
 - LDR interfacing through the on-chip ADC.
-- LCD 16×2 display for date, time and system status.
+- LCD 16×2 display for date, time, and system status.
 - 4×4 matrix keypad for user input.
 - External interrupt (EINT0) for RTC menu access.
 - Support for time windows that cross midnight.
@@ -57,11 +59,11 @@ An external interrupt provides access to the RTC menu, allowing the user to set 
 |---|---|
 | LPC2148 ARM7 | Main microcontroller |
 | LDR | Ambient light detection |
-| LCD 16×2 | Displays date, time and menu |
+| LCD 16×2 | Displays date, time, and menu |
 | 4×4 Matrix Keypad | User input |
 | Push Button | External interrupt input |
 | LED | Represents streetlight output |
-| 12 MHz Crystal | Main system clock |
+| 12 MHz Crystal | Main system clock source |
 | 32.768 kHz Crystal | RTC clock source |
 
 ## Software and Tools
@@ -88,11 +90,32 @@ An external interrupt provides access to the RTC menu, allowing the user to set 
 
 The RTC menu is accessed through the EINT0 external interrupt.
 
-- Key 1 – Set date and time.
-- Key 2 – View current date and time.
-- Key 3 – Exit the menu and return to automatic operation.
+- **Key 1** – Set date and time.
+- **Key 2** – View current date and time.
+- **Key 3** – Exit the menu and return to automatic operation.
 
 Additional keypad inputs are used during the date and time setting process.
+
+## Firmware Source Code
+
+The firmware is organized into modules to keep peripheral drivers and application logic separate. Open the folders below to browse the corresponding source and header files:
+
+| Firmware module | Purpose |
+|---|---|
+| [ADC](Firmware/Source/ADC/) | Reads the analog LDR sensor input using the LPC2148 ADC |
+| [GPIO](Firmware/Source/GPIO/) | General-purpose input/output control |
+| [LCD](Firmware/Source/LCD/) | LCD initialization and display functions |
+| [Keypad](Firmware/Source/Keypad/) | Matrix keypad scanning and key input |
+| [RTC](Firmware/Source/RTC/) | Real-time clock configuration and date/time handling |
+| [LDR](Firmware/Source/LDR/) | LDR reading and light-level processing |
+| [Interrupt](Firmware/Source/Interrupt/) | External interrupt handling |
+| [Scheduling](Firmware/Source/Scheduling/) | Checks the configured streetlight operating time window |
+| [Delay](Firmware/Source/Delay/) | Software delay routines |
+| [Common](Firmware/Source/Common/) | Shared definitions and common support code |
+| [Main](Firmware/Source/Main/) | Main application logic |
+| [Pin Configuration](Firmware/Source/Pin_Configuration/) | Pin configuration and related definitions |
+
+The Keil project is available in [`Firmware/Keil_Project/`](Firmware/Keil_Project/). Open `MINI_PROJECT.uvproj` in Keil µVision to inspect or build the firmware.
 
 ## System Architecture
 
@@ -104,30 +127,28 @@ Additional keypad inputs are used during the date and time setting process.
 
 ## Proteus Simulation
 
-The Proteus ISIS simulation uses LPC2138 as a substitute because LPC2148 is unavailable in the Proteus component library.
+The Proteus ISIS simulation uses **LPC2138 as a substitute** because LPC2148 is unavailable in the Proteus component library. The embedded firmware target and actual hardware controller are **LPC2148**.
 
-The embedded firmware is developed for LPC2148.
+Simulation project files are available in the [`Simulation`](Simulation/) directory. Simulation screenshots are available in [`Images/Simulation`](Images/Simulation/).
 
-Simulation project files are available in the `Simulation` directory, and simulation screenshots are available in `Images/Simulation`.
+The Proteus keypad number mapping may differ from the physical keypad layout. Verify the numeric key mapping when adapting the simulation setup to physical hardware. Software delay values should also be checked against the actual hardware clock configuration.
 
 ## Actual Hardware Implementation
 
-The project has also been implemented and tested successfully on the actual LPC2148 development board.
+The project has been successfully implemented and tested on an actual **LPC2148 ARM7 development board**.
 
-Hardware photographs are available in `Images/Hardware`, and LCD output photographs are available in `Images/LCD_Outputs`.
+- Hardware photographs: [`Images/Hardware`](Images/Hardware/)
+- LCD output photographs: [`Images/LCD_Outputs`](Images/LCD_Outputs/)
 
-## RTC Battery Backup Consideration
+## RTC Battery Backup
 
-The LPC2148 RTC supports battery-backed timekeeping through its VBAT supply.
+The LPC2148 RTC supports battery-backed timekeeping through its **VBAT** supply.
 
 Fixed RTC initialization calls such as `SetRTCTimeInfo()` and `SetRTCDateInfo()` should not execute on every startup when retained RTC time is required. Otherwise, the previously stored date and time may be overwritten.
 
-## Hardware and Simulation Notes
+## Testing and Verification
 
-- Software delay values should be calibrated according to actual hardware clock settings.
-- Proteus keypad number mapping may differ from the physical keypad layout.
-- Verify keypad numeric mapping when adapting the simulation configuration to physical hardware.
-- Proteus simulation uses LPC2138, whereas the actual firmware target is LPC2148.
+Refer to [`Documentation/Testing_and_Verification.txt`](Documentation/Testing_and_Verification.txt) for the project's testing and verification notes.
 
 ## Repository Structure
 
@@ -137,6 +158,18 @@ Adaptive-Streetlight-Automation/
 ├── Firmware/
 │   ├── Keil_Project/
 │   └── Source/
+│       ├── ADC/
+│       ├── Common/
+│       ├── Delay/
+│       ├── GPIO/
+│       ├── Interrupt/
+│       ├── Keypad/
+│       ├── LCD/
+│       ├── LDR/
+│       ├── Main/
+│       ├── Pin_Configuration/
+│       ├── RTC/
+│       └── Scheduling/
 │
 ├── Hardware/
 │   ├── Circuit_Diagram/
@@ -144,6 +177,7 @@ Adaptive-Streetlight-Automation/
 │   └── Pin_Connections/
 │
 ├── Simulation/
+│   └── Screenshots/
 │
 ├── Documentation/
 │   ├── System_Overview.txt
@@ -162,6 +196,7 @@ Adaptive-Streetlight-Automation/
 │   ├── LCD_Outputs/
 │   └── Simulation/
 │
+├── project_banner.png
 ├── .gitignore
 └── README.md
 ```
@@ -173,9 +208,3 @@ Adaptive-Streetlight-Automation/
 - Fault detection for sensors and streetlight outputs.
 - Energy consumption monitoring.
 - IoT-based monitoring and reporting.
-
-## Conclusion
-
-The Adaptive Streetlight Automation System demonstrates embedded automation through RTC-based scheduling and ambient light detection using the LPC2148 ARM7 microcontroller.
-
-The project combines peripheral interfacing, interrupt handling, ADC-based sensing, LCD interfacing and modular Embedded C programming.
